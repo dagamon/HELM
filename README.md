@@ -1,6 +1,6 @@
 # HELM
 
-**Version 0.2.0** · MIT License
+**Version 0.2.1** · MIT License
 
 Service control dashboard for running local tools, bots, dev servers, and maintenance scripts from one self-hosted web UI.
 
@@ -186,9 +186,11 @@ OUTPUT_LOGS_RETENTION_DAYS=14
 OUTPUT_LOGS_MAX_ROWS_TOTAL=300000
 OUTPUT_LOGS_MAX_ROWS_PER_ENTITY=100000
 OUTPUT_LOGS_CLEANUP_INTERVAL_SECONDS=300
-OUTPUT_LOGS_VACUUM_INTERVAL_SECONDS=21600
+OUTPUT_LOGS_VACUUM_INTERVAL_SECONDS=0
 DASHBOARD_PIN=
 ```
+
+As of 0.2.1, periodic full `VACUUM` is opt-in. Set `OUTPUT_LOGS_VACUUM_INTERVAL_SECONDS` to a positive interval to enable it (previous default: 21600). Full compaction blocks writes; leave it off for busy installations. Log retention still runs and SQLite reuses the freed pages.
 
 If `DASHBOARD_PIN` is empty, authentication is disabled. If it is set, clients must login via `/api/login`, send the `helm_pin` cookie, or provide the `X-PIN` header.
 

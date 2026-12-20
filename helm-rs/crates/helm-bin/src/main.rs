@@ -66,7 +66,8 @@ fn default_cleanup_interval() -> u64 {
     300
 }
 fn default_vacuum_interval() -> u64 {
-    21_600
+    // Full VACUUM monopolizes the writer. SQLite reuses free pages by default.
+    0
 }
 fn default_health_concurrency() -> usize {
     5
